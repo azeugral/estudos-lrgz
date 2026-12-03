@@ -274,6 +274,19 @@ body.foco .sai-foco{display:flex}
 .crit li{position:relative;padding-left:24px;margin-bottom:.4em;color:var(--corpo)}
 .crit li::before{content:'✓';position:absolute;left:2px;color:var(--forte)}
 
+.vid{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid var(--fio);background:var(--leitura);padding:16px 18px;margin-bottom:18px}
+.vid b{display:block;font:600 1.02rem/1.3 var(--ler);color:var(--forte)}
+.vid span{display:block;color:var(--corpo);font-size:.92rem;margin-top:6px}
+.vid small{display:block;color:var(--apagado);font-size:.82rem;margin-top:6px}
+.yt{display:inline-block;margin-top:1em;font-size:.92rem;color:var(--apagado);border-bottom:1px solid var(--fio);padding-bottom:2px}
+.yt:hover{color:var(--forte);border-color:var(--forte)}
+details.tente summary{color:var(--forte)}
+.ent-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.ent-cab b{font:600 1.05rem/1.3 var(--ler);color:var(--forte)}
+.ent-cab .btn{min-height:38px;padding:.4rem .9rem;font-size:.86rem}
+.ent-g .lista label{align-items:center}
+.ent-g .lista .pri{margin-left:auto}
+
 /* ---------- celular ---------- */
 @media (max-width:960px){
   .app{grid-template-columns:1fr}
@@ -298,6 +311,7 @@ body.foco .sai-foco{display:flex}
   .num span{font-size:.76rem}
   .urg{grid-template-columns:1fr}
   .texto{padding:16px}
+  .aula .ex pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.78em}
   .leitor-top{padding:10px 12px;gap:8px}
   .leitor-top>div:first-child span{display:none}
   .leitor-top .btn{min-height:40px;padding:.4rem .8rem;font-size:.85rem}
@@ -877,6 +891,117 @@ poo: [
 
 };
 
+// Lógica reescrita do zero: analogias do dia a dia, passo a passo e um exercício por tópico.
+AULAS.logica = [
+{t:"Comece aqui: para que serve a lógica",
+ x:["Esqueça os símbolos por um minuto. A lógica responde a uma pergunta só: <b>essa frase é verdadeira ou falsa?</b> E, quando juntamos frases, <b>a frase grande continua verdadeira ou não?</b>",
+    "Você já usa isso todo dia como programador. Todo <code>if</code> é lógica: o computador testa uma condição, que só pode dar <b>true</b> (verdadeiro, V) ou <b>false</b> (falso, F), e decide o que fazer.",
+    "A matéria inteira é aprender 5 \"peças\" (os conectivos) e as regras de como elas se comportam. Se você entender as promessas do dia a dia que vêm a seguir, você entende a matéria."],
+ ex:"if (idade >= 18 && temCNH) { podeDirigir(); }\n\nEm lógica isso é:  p ∧ q → r\n  p = \"tem 18 anos ou mais\"\n  q = \"tem CNH\"\n  r = \"pode dirigir\"",
+ cai:"Não cai como questão, mas guarde: V = true = 1 e F = false = 0.",
+ tr:["Em  if (chovendo || frio)  o símbolo || corresponde a qual palavra?","\"OU\". Em lógica, ∨."],
+ v:"introdução lógica proposicional"},
+{t:"Proposição: a frase que dá para julgar",
+ x:["Proposição é uma frase que <b>afirma alguma coisa</b> e que dá para responder com <b>\"verdade\" ou \"mentira\"</b>. Não importa se é verdade ou mentira; importa que dá para julgar.",
+    "Teste rápido: coloque \"É verdade que…\" na frente. Se a frase continuar fazendo sentido, é proposição.",
+    "Não são proposições: <b>pergunta</b> (\"Que horas são?\"), <b>ordem</b> (\"Feche a porta\"), <b>exclamação</b> (\"Que calor!\") e frase com <b>incógnita</b> (\"x + 2 = 5\"), porque depende de quanto vale x."],
+ ex:"\"É verdade que São Paulo fica no Brasil.\"   → faz sentido → proposição (V)\n\"É verdade que 2 + 2 = 5.\"                  → faz sentido → proposição (F)\n\"É verdade que feche a porta.\"              → não faz sentido → NÃO é\n\"É verdade que x + 2 = 5.\"                   → depende de x → NÃO é (sentença aberta)",
+ cai:"A pegadinha é achar que frase falsa não é proposição. \"A Lua é feita de queijo\" é proposição (falsa).",
+ tr:["\"Estude para a prova!\" é proposição?","Não. É uma ordem: não dá para dizer se é verdadeira ou falsa."],
+ v:"o que é proposição lógica"},
+{t:"Dando apelido às frases (p, q) e o NÃO",
+ x:["Para não escrever a frase inteira toda hora, damos um apelido com uma letra minúscula: <b>p</b>, <b>q</b>, <b>r</b>.",
+    "A peça mais simples é o <b>NÃO</b> (negação), escrito <b>~p</b> ou <b>¬p</b>. Ela só <b>inverte</b>: se p é V, ~p é F; se p é F, ~p é V."],
+ ex:"p: \"Está chovendo\"\n~p: \"Não está chovendo\"\n\nSe hoje chove:   p = V   →  ~p = F\nSe hoje não chove: p = F →  ~p = V\n\n~(~p) = p   (negar duas vezes volta ao original)",
+ cai:"Cuidado: a negação de \"Está calor\" é \"Não está calor\", e não \"Está frio\" (pode estar morno).",
+ tr:["p = \"Daniel passou\" é F. Quanto vale ~p?","V. ~p é \"Daniel não passou\", que é verdade."],
+ v:"negação lógica proposicional"},
+{t:"O E (∧): promessa que exige as duas coisas",
+ x:["Imagine que seu amigo promete: <b>\"Vou levar pizza E refrigerante.\"</b> Quando ele cumpriu a promessa? Só se levou <b>as duas coisas</b>. Levou só a pizza? Não cumpriu.",
+    "Por isso: <b>p ∧ q só é V quando p e q são V</b>. Qualquer F estraga tudo."],
+ ex:"p = levou pizza   q = levou refri\n\np  q  | p ∧ q\nV  V  |   V    ← levou os dois: cumpriu\nV  F  |   F    ← faltou o refri\nF  V  |   F    ← faltou a pizza\nF  F  |   F    ← não levou nada",
+ cai:"Bastou um F para o E dar F.",
+ tr:["p = \"2 é par\" (V), q = \"3 é par\" (F). Quanto vale p ∧ q?","F. O E precisa das duas verdadeiras."],
+ v:"conjunção lógica tabela verdade"},
+{t:"O OU (∨): basta uma coisa",
+ x:["Agora a promessa é: <b>\"Vou de ônibus OU de metrô.\"</b> Quando ela foi mentira? Só se você <b>não foi de nenhum dos dois</b>. Foi de um, de outro ou usou os dois no caminho: tudo bem.",
+    "Por isso: <b>p ∨ q só é F quando p e q são F</b>. Qualquer V já salva.",
+    "Existe também o <b>OU exclusivo</b> (⊻, \"ou… ou…\"): é V quando <b>exatamente um</b> é V. \"Ou você é paulista ou é carioca\": não dá para ser os dois."],
+ ex:"p  q  | p ∨ q | p ⊻ q\nV  V  |   V   |   F\nV  F  |   V   |   V\nF  V  |   V   |   V\nF  F  |   F   |   F",
+ cai:"O OU comum aceita os dois verdadeiros; só o OU exclusivo não aceita.",
+ tr:["p = F e q = V. Quanto vale p ∨ q?","V. Basta um verdadeiro."],
+ v:"disjunção lógica tabela verdade"},
+{t:"O SE… ENTÃO (→): a promessa do pai",
+ x:["Este é o que mais confunde, então vamos com calma. O pai promete: <b>\"Se você passar de ano, então ganha um videogame.\"</b> (p: passar, q: ganhar.)",
+    "Pergunta: <b>em qual situação o pai mentiu?</b> Só em uma: você <b>passou</b> e <b>não ganhou</b>. Nas outras, ele não quebrou a promessa:",
+    "Se você não passou, a promessa nem foi testada: ganhando ou não, o pai não mentiu. Por isso <b>p → q só é F no caso V → F</b>. Em todos os outros é V.",
+    "O lado esquerdo (p) se chama <b>antecedente</b> e é a <b>condição suficiente</b>. O lado direito (q) é o <b>consequente</b> e é a <b>condição necessária</b>."],
+ ex:"p = passou   q = ganhou videogame\n\np  q  | p → q\nV  V  |   V    passou e ganhou: promessa cumprida\nV  F  |   F    passou e NÃO ganhou: o pai mentiu!\nF  V  |   V    não passou, mas ganhou: o pai foi bonzinho, não mentiu\nF  F  |   V    não passou e não ganhou: justo, não mentiu",
+ cai:"Decore a frase \"Vera Fischer é falsa\": V → F é o ÚNICO caso falso da condicional.",
+ tr:["\"Se 2 + 2 = 5, então eu sou o presidente.\" Essa frase é V ou F?","V! O antecedente (2 + 2 = 5) é F, e com antecedente F a condicional é sempre V."],
+ v:"condicional lógica se então tabela verdade"},
+{t:"O SE E SOMENTE SE (↔): os dois andam juntos",
+ x:["<b>\"Você entra na festa se e somente se estiver na lista.\"</b> Quer dizer: na lista → entra; fora da lista → não entra. Os dois lados sempre têm o <b>mesmo valor</b>.",
+    "Por isso: <b>p ↔ q é V quando p e q são iguais</b> (os dois V ou os dois F)."],
+ ex:"p  q  | p ↔ q\nV  V  |   V    na lista e entrou\nV  F  |   F    na lista e barrado\nF  V  |   F    fora da lista e entrou\nF  F  |   V    fora da lista e não entrou",
+ cai:"↔ é o contrário do OU exclusivo: um é V exatamente onde o outro é F.",
+ tr:["p = F e q = F. Quanto vale p ↔ q?","V. Os dois têm o mesmo valor."],
+ v:"bicondicional lógica"},
+{t:"Calculando uma frase composta, passo a passo",
+ x:["Quando a questão dá os valores e pede o resultado, faça como na matemática: <b>troque as letras por V/F e resolva de dentro para fora</b>, começando pelos parênteses.",
+    "Ordem de força quando não há parênteses: primeiro <b>~</b>, depois <b>∧</b> e <b>∨</b>, depois <b>→</b> e por último <b>↔</b>."],
+ ex:"Dados: p = V, q = F, r = V. Calcule (p ∧ ~q) → r\n\n1) ~q = ~F = V\n2) p ∧ ~q = V ∧ V = V\n3) (V) → r = V → V = V\nResposta: V\n\nOutro: (p ∨ q) → (q ∧ r)\n1) p ∨ q = V ∨ F = V\n2) q ∧ r = F ∧ V = F\n3) V → F = F   ← o único caso falso da condicional",
+ cai:"Escreva o valor embaixo de cada pedaço. Quem faz de cabeça erra o sinal.",
+ tr:["p = F, q = V. Quanto vale ~p ∧ q?","~p = V; V ∧ V = V."],
+ v:"valor lógico proposição composta exercícios"},
+{t:"Tabela-verdade: o jeito certo de montar",
+ x:["A tabela testa <b>todas as combinações possíveis</b>. O número de linhas é <b>2ⁿ</b> (n = quantas letras diferentes): 2 letras → 4 linhas, 3 → 8, 4 → 16.",
+    "Como preencher sem esquecer combinação: na 1ª letra, metade V e metade F. Na 2ª, alterne de 2 em 2 (ou na metade do bloco). Na última, alterne V, F, V, F.",
+    "Depois crie uma coluna para cada pedaço da fórmula, do menor para o maior.",
+    "Resultado final: tudo V = <b>tautologia</b>; tudo F = <b>contradição</b>; misturado = <b>contingência</b>."],
+ ex:"Tabela de  p → (p ∨ q)\n\np  q | p∨q | p→(p∨q)\nV  V |  V  |   V\nV  F |  V  |   V\nF  V |  V  |   V\nF  F |  F  |   V\n→ tudo V: TAUTOLOGIA\n\nCom 3 letras, a 1ª coluna fica VVVVFFFF, a 2ª VVFFVVFF e a 3ª VFVFVFVF.",
+ cai:"\"p ∨ ~p\" (\"chove ou não chove\") é sempre V: tautologia. \"p ∧ ~p\" é sempre F: contradição.",
+ tr:["Quantas linhas tem a tabela de (p ∧ q) ∨ (r → s)?","4 letras diferentes: 2⁴ = 16 linhas."],
+ v:"como montar tabela verdade passo a passo"},
+{t:"Como negar frases (a tabela que salva)",
+ x:["Negar é escrever a frase que é verdadeira exatamente quando a original é falsa. Na prova isso vira \"a negação de … é\". Use esta tabela:",
+    "<b>Negar E</b>: nega os dois e troca por OU. <b>Negar OU</b>: nega os dois e troca por E (são as leis de <b>De Morgan</b>). <b>Negar SE… ENTÃO</b>: mantém o primeiro, E, nega o segundo."],
+ ex:"FRASE                          NEGAÇÃO\np ∧ q   Estudo e trabalho      ~p ∨ ~q  Não estudo ou não trabalho\np ∨ q   Vou de ônibus ou metrô  ~p ∧ ~q  Não vou de ônibus e não vou de metrô\np → q   Se estudo, passo        p ∧ ~q   Estudo e não passo\nTodo A é B                     Algum A não é B\nAlgum A é B                    Nenhum A é B",
+ cai:"Negação de condicional NUNCA é outra condicional. Se a alternativa tem \"se… então\", descarte.",
+ tr:["Negue: \"Se chove, fico em casa.\"","\"Chove e não fico em casa.\""],
+ v:"negação de proposições De Morgan condicional"},
+{t:"Equivalências: dizer a mesma coisa com outras palavras",
+ x:["Duas frases são <b>equivalentes</b> quando são verdadeiras e falsas nas mesmas situações. As duas mais cobradas são da condicional.",
+    "<b>Contrapositiva</b>: p → q ≡ ~q → ~p (inverte a ordem e nega os dois). Também: p → q ≡ ~p ∨ q.",
+    "Por que funciona? \"Se é paulistano, é brasileiro\" é o mesmo que \"Se não é brasileiro, não é paulistano\". Faz sentido: quem não é brasileiro não pode ser paulistano."],
+ ex:"Original:            Se estudo, passo.                 p → q\nContrapositiva  ✓:   Se não passei, não estudei.        ~q → ~p\nCom OU          ✓:   Não estudo ou passo.               ~p ∨ q\n\nNÃO equivalentes (pegadinhas):\nRecíproca  ✗:        Se passei, estudei.                q → p\nInversa    ✗:        Se não estudo, não passo.          ~p → ~q",
+ cai:"Se a alternativa só nega os dois sem inverter a ordem (inversa), ou só inverte sem negar (recíproca), está ERRADA. Tem que inverter E negar.",
+ tr:["Qual é a contrapositiva de \"Se é domingo, vou à praia\"?","\"Se não vou à praia, não é domingo.\""],
+ v:"equivalência lógica contrapositiva"},
+{t:"Argumentos: quando a conclusão é obrigatória",
+ x:["Argumento = algumas frases dadas como verdadeiras (<b>premissas</b>) + uma <b>conclusão</b>. Ele é <b>válido</b> se, aceitando as premissas, a conclusão for <b>obrigatória</b>.",
+    "Válido não quer dizer verdadeiro. \"Todo gato voa; Mimi é gato; logo Mimi voa\" é válido na forma, mesmo sendo absurdo.",
+    "Os dois modelos que mais caem: <b>Modus ponens</b> (afirma o começo, conclui o fim) e <b>Modus tollens</b> (nega o fim, conclui que o começo é falso). Mais o <b>silogismo hipotético</b>, que encadeia condicionais."],
+ ex:"MODUS PONENS       Se chove, a rua molha. Choveu.         Logo, a rua molhou.   ✓\nMODUS TOLLENS      Se chove, a rua molha. A rua não molhou. Logo, não choveu.  ✓\nSILOG. HIPOTÉTICO  Se estudo, aprendo. Se aprendo, passo.  Logo, se estudo, passo. ✓\nSILOG. DISJUNTIVO  Vou de ônibus ou metrô. Não fui de ônibus. Logo, fui de metrô. ✓\n\nFALÁCIAS (inválidos):\nSe chove, a rua molha. A rua molhou. Logo, choveu.        ✗ (pode ter sido a mangueira)\nSe chove, a rua molha. Não choveu. Logo, a rua não molhou. ✗",
+ cai:"Para nomear: viu \"não\" no consequente e conclusão negando o antecedente → Modus tollens.",
+ tr:["\"Se é domingo, vou ao cinema. Não fui ao cinema. Logo, não é domingo.\" Qual regra?","Modus tollens."],
+ v:"regras de inferência modus ponens modus tollens"},
+{t:"Todo, algum, nenhum (quantificadores)",
+ x:["Frase com variável (\"x é par\") não é proposição. Ela vira proposição quando dizemos <b>para quantos</b>: <b>∀</b> = \"para todo\" e <b>∃</b> = \"existe pelo menos um\".",
+    "O <b>conjunto-verdade</b> são os valores que tornam a frase V. Ex.: em ℕ, \"x + 4 > 7\" vale para x = 4, 5, 6…"],
+ ex:"\"Todo aluno estudou\"         negação → \"Algum aluno não estudou\"\n\"Algum aluno estudou\"        negação → \"Nenhum aluno estudou\"\n\"Nenhum aluno estudou\"       negação → \"Algum aluno estudou\"\n\nx + 4 > 7, em ℕ  →  x > 3  →  V = {4, 5, 6, …}",
+ cai:"A negação de \"todo\" NÃO é \"nenhum\". Basta um contra-exemplo: \"algum não\".",
+ tr:["Negue: \"Todos os ônibus estão atrasados.\"","\"Algum ônibus não está atrasado.\""],
+ v:"quantificadores lógicos negação todo algum nenhum"},
+{t:"Conjuntos sem mistério",
+ x:["Conjunto é uma coleção, como uma playlist. <b>∈</b> (pertence) diz que um item está na playlist; <b>⊂</b> (está contido) diz que uma playlist inteira cabe dentro de outra.",
+    "<b>União</b> A ∪ B: junta tudo, sem repetir. <b>Interseção</b> A ∩ B: só o que está nos dois. <b>Diferença</b> A − B: o que está em A e não está em B. Um conjunto com n elementos tem <b>2ⁿ subconjuntos</b>."],
+ ex:"A = {1, 2, 3, 4}     B = {3, 4, 5, 6}\n\nA ∪ B = {1, 2, 3, 4, 5, 6}   tudo\nA ∩ B = {3, 4}               o que é comum\nA − B = {1, 2}               de A, tirando o que também está em B\nB − A = {5, 6}\n\n3 ∈ A  (o número 3 pertence a A)\n{3, 4} ⊂ A  (o conjunto {3, 4} está dentro de A)\nA tem 4 elementos → 2⁴ = 16 subconjuntos",
+ cai:"Não escreva 3 ⊂ A: entre número e conjunto é ∈.",
+ tr:["A = {a, b, c} e B = {b, c, d}. Quanto é A − B?","{a}."],
+ v:"conjuntos união interseção diferença"}
+];
+
 // Questões discursivas no estilo da prova presencial UNIP: enunciado, resposta-modelo e o que o corretor procura.
 const DISC = {
 
@@ -978,6 +1103,40 @@ poo: [
 
 };
 
+// Levantado no AVA em 02/12/2026. Links abrem a pasta CONTEÚDO da disciplina (precisa estar logado no AVA).
+const AVA_BASE = "https://ava.ead.unip.br/webapps/blackboard/content/listContent.jsp";
+const VIDEOS = {
+  logica:       {c:"_466702_1", f:"_5203981_1", u:[["Unidade I",4],["Unidade II",4]]},
+  comunicacao:  {c:"_464273_1", f:"_5179953_1", u:[["Unidade I",4],["Unidade II",4]]},
+  ambiental:    {c:"_466781_1", f:"_5204060_1", u:[["Unidade I",4],["Unidade II",4]]},
+  libras:       {c:"_465722_1", f:"_5202989_1", u:[["Unidade I",4]]},
+  bancodedados: {c:"_467613_1", f:"_5224557_1", u:[["Orientações para a prática",1],["Unidade I",4],["Unidade II",4],["Unidade III",4],["Material complementar",8]]},
+  fundamentos:  {c:"_479244_1", f:"_5367088_1", u:[["Unidade I",4],["Unidade II",4]]},
+  geometria:    {c:"_479245_1", f:"_5367089_1", u:[["Unidade I",4],["Unidade II",4]]},
+  poo:          {c:"_483333_1", f:"_5419453_1", u:[["Orientações para a prática",1],["Unidade I",4],["Unidade II",4],["Unidade III",4]]},
+};
+// Entregas online: q = questionários, t = atividades teleaula, a = avaliação (Estudos Disciplinares)
+const ENTREGAS = [
+  {d:"Estudos Disciplinares III", c:"_463355_1", it:[["Avaliação I","05/12"],["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"]]},
+  {d:"Estudos Disciplinares IV", c:"_463386_1", it:[["Avaliação I","05/12"],["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"]]},
+  {d:"Estudos Disciplinares VIII", c:"_473562_1", it:[["Avaliação II","05/12"],["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"]]},
+  {d:"Estudos Disciplinares VII", c:"_475498_1", it:[["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"]]},
+  {d:"Atuação Junto à Pessoa Idosa (optativa)", c:"_475099_1", it:[["Avaliação","05/12"],["Questionário Unidade I","12/12"],["Atividade Teleaula I","12/12"]]},
+  {d:"Lógica Matemática (DP)", c:"_466702_1", it:[["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"],["Atividade Teleaula I","12/12"],["Atividade Teleaula II","12/12"]]},
+  {d:"Geometria Analítica (DP)", c:"_479245_1", it:[["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"],["Atividade Teleaula I","12/12"],["Atividade Teleaula II","12/12"]]},
+  {d:"Educação Ambiental (DP)", c:"_466781_1", it:[["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"],["Atividade Teleaula I","12/12"],["Atividade Teleaula II","12/12"]]},
+  {d:"Comunicação e Expressão", c:"_464273_1", it:[["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"],["Atividade Teleaula I","12/12"],["Atividade Teleaula II","12/12"]]},
+  {d:"Libras", c:"_465722_1", it:[["Questionário Unidade I","12/12"],["Atividade Teleaula I","12/12"]]},
+  {d:"Ling. de Programação de Banco de Dados", c:"_467613_1", it:[["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"],["Questionário Unidade III","12/12"],["Atividade Teleaula I","12/12"],["Atividade Teleaula II","12/12"],["Atividade Teleaula III","12/12"]]},
+  {d:"Fundamentos do Pensamento Computacional", c:"_479244_1", it:[["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"],["Atividade Teleaula I","12/12"],["Atividade Teleaula II","12/12"]]},
+  {d:"Prática de POO", c:"_483333_1", it:[["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"],["Questionário Unidade III","12/12"],["Atividade Teleaula I","12/12"],["Atividade Teleaula II","12/12"],["Atividade Teleaula III","12/12"]]},
+  {d:"Estruturas de Dados", c:"_468561_1", it:[["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"],["Questionário Unidade III","12/12"],["Atividade Teleaula I","12/12"],["Atividade Teleaula II","12/12"],["Atividade Teleaula III","12/12"]]},
+  {d:"Matemática Discreta", c:"_468035_1", it:[["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"],["Atividade Teleaula I","12/12"],["Atividade Teleaula II","12/12"]]},
+  {d:"Cálculo para Computação", c:"_468404_1", it:[["Questionário Unidade I","12/12"],["Questionário Unidade II","12/12"],["Atividade Teleaula I","12/12"],["Atividade Teleaula II","12/12"]]},
+  {d:"Ciências Sociais", c:"_464065_1", it:[["Questionário Unidade I","conferir"],["Questionário Unidade II","conferir"],["Atividade Teleaula I","conferir"],["Atividade Teleaula II","conferir"]]},
+  {d:"Introdução à Educação a Distância", c:"_478568_1", it:[["Avaliação","conferir"],["Questionário Unidade I","conferir"],["Atividade Teleaula I","conferir"]]},
+];
+
 
 const HOJE_MAP = {"02/12":["libras","comunicacao"],"03/12":["logica","ambiental"],"04/12":["bancodedados","fundamentos"],"05/12":["poo","geometria"],"06/12":[]};
 const ORDEM_DIAS = ["02/12","03/12","04/12","05/12","06/12"];
@@ -1003,8 +1162,8 @@ function stats(id){
 }
 
 function menu(rota){
-  const it = [["painel","Painel"],["plano","Plano da semana"],["2027","Para 2027",true]];
-  let h = it.map(([id,n,dot])=>`<a href="#${id}"${rota===id?' aria-current="page"':""}><span>${n}</span>${dot?'<span class="dot" title="Prazo amanhã"></span>':""}</a>`).join("");
+  const it = [["painel","Painel"],["plano","Plano da semana"],["ava","Entregas no AVA",true],["2027","Para 2027"]];
+  let h = it.map(([id,n,dot])=>`<a href="#${id}"${rota===id?' aria-current="page"':""}><span>${n}</span>${dot?'<span class="dot" title="Prazo próximo"></span>':""}</a>`).join("");
   h += `<div class="rot">Matérias</div>`;
   h += S.map(s=>{const st=stats(s.id);return `<a href="#s/${s.id}"${rota===s.id?' aria-current="page"':""}><span>${esc(s.nome)}${s.tag?` <span class="tag">${s.tag}</span>`:""}</span><span class="mini">${st.pct}%</span><span class="pr"><i style="width:${st.pct}%"></i></span></a>`}).join("");
   document.getElementById("menu").innerHTML = h;
@@ -1028,6 +1187,7 @@ function vPainel(){
   <p class="lead">As 8 provas substitutivas liberadas, com resumo, simulado e o material completo do AVA de cada matéria. A busca à esquerda procura em tudo.</p>
   ${RAIO}
   <div class="grade" style="gap:28px">
+    <div class="urg" style="margin-bottom:10px"><b class="d">05/12</b><p><strong>Avaliações dos Estudos Disciplinares fecham sexta, 05/12.</strong> E nenhum questionário do AVA foi feito ainda: todos fecham em 12/12 e valem 10% da média de cada disciplina. <a href="#ava" style="text-decoration:underline;text-underline-offset:3px">Ver todas as entregas</a></p></div>
     <div class="urg"><b class="d">03/12</b><p><strong>A Atividade de Extensão 2026/2 fecha amanhã.</strong> Se você já fez a ação presencial, poste hoje em Área do Aluno &gt; Atividades Complementares e Extensão, com relatório, evidências e Termo de Cessão de Imagem. Só é aceita uma postagem. <a href="#2027" style="text-decoration:underline;text-underline-offset:3px">Ver checklist</a></p></div>
     <div><h2 class="s">Hoje</h2><div class="hoje">${hoje}</div></div>
     <div class="num"><div><b>${totDocs}</b><span>documentos extraídos</span></div><div><b>${Math.round(totPal/1000)} mil</b><span>palavras de material</span></div><div><b>${totQ}/80</b><span>questões respondidas</span></div></div>
@@ -1079,6 +1239,28 @@ function vDisc(s){
   <div class="prox"><a class="btn sec" href="#s/${s.id}/aprender">Rever a aula</a></div>`;
 }
 
+function vEntregas(){
+  const st = store.get("ava")||{};
+  let tot=0, ok=0;
+  const grupos = ENTREGAS.map((g,gi)=>{
+    const lin = g.it.map(([n,pz],ii)=>{const k=gi+"_"+ii; tot++; if(st[k])ok++;
+      return `<label><input type="checkbox" class="chk" data-ava="${k}"${st[k]?" checked":""}><span class="tx"><span>${esc(n)}</span><small>${pz==="conferir"?"prazo: conferir no AVA":"até "+pz+" às 23h59"}</small></span>${pz==="05/12"?'<span class="pri r">05/12</span>':""}</label>`}).join("");
+    return `<div class="bloco ent-g"><div class="ent-cab"><b>${esc(g.d)}</b><a class="btn sec" href="${AVA_BASE}?course_id=${g.c}" target="_blank" rel="noopener">Abrir no AVA</a></div><div class="lista">${lin}</div></div>`;
+  }).join("");
+  return `<span class="kicker">AVA · levantado em 02/12</span><h1 class="t">Entregas no AVA</h1>
+  <p class="lead">Tudo que é feito online, disciplina por disciplina. No boletim do AVA todas aparecem como não feitas. Os questionários valem 10% da média de cada disciplina, então são pontos fáceis que você está deixando na mesa.</p>${RAIO}
+  <div class="urg" style="margin-bottom:16px"><b class="d">05/12</b><p><strong>Primeiro as Avaliações dos Estudos Disciplinares (III, IV e VIII) e da optativa Pessoa Idosa: fecham sexta, 05/12, 23h59.</strong> O resto fecha em 12/12, 23h59.</p></div>
+  <div class="num" style="margin-bottom:18px"><div><b>${tot-ok}</b><span>pendentes</span></div><div><b>${ok}</b><span>marcadas como feitas</span></div><div><b>12/12</b><span>prazo final</span></div></div>
+  <div class="cai" style="margin:0 0 18px"><b>Como fazer</b><p>Entre no AVA, abra a disciplina, vá em Conteúdo e faça o "Questionário Unidade" e a "Atividade Teleaula" de cada unidade. A Atividade Teleaula fica depois da videoaula. Marque aqui quando terminar. Além disso, confira APS e PIM em Área do Aluno, Trabalhos Acadêmicos.</p></div>
+  <div class="grade" style="gap:12px">${grupos}</div>`;
+}
+
+function blocoVideos(s){
+  const v = VIDEOS[s.id]; if(!v) return "";
+  const n = v.u.reduce((a,b)=>a+b[1],0);
+  return `<div class="vid"><div><b>Videoaulas oficiais no AVA · ${n} vídeos</b><span>${v.u.map(([u,q])=>`${esc(u)}: ${q===1?"1 vídeo":"Videoaula 01 a "+String(q).padStart(2,"0")}`).join(" · ")}</span><small>Caminho: AVA → ${esc(s.nome)} → Conteúdo → Unidade → Videoaula. Precisa estar logado no AVA.</small></div><a class="btn" href="${AVA_BASE}?course_id=${v.c}&content_id=${v.f}" target="_blank" rel="noopener">Abrir no AVA</a></div>`;
+}
+
 function vAprender(s,foco){
   const A = AULAS[s.id]||[];
   const ent = store.get("ent_"+s.id)||{};
@@ -1089,9 +1271,11 @@ function vAprender(s,foco){
     ${a.x.map(p=>`<p>${p}</p>`).join("")}
     ${a.ex?`<div class="ex"><span class="ex-tag">Exemplo</span><pre>${esc(a.ex)}</pre></div>`:""}
     ${a.cai?`<div class="cai"><b>Na prova</b><p>${esc(a.cai)}</p></div>`:""}
+    ${a.tr?`<details class="ia tente"><summary>Tente você: ${esc(a.tr[0])}</summary><div class="exp"><b>Resposta:</b> ${a.tr[1]}</div></details>`:""}
+    <a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent((a.v||a.t+" "+s.nome)+" aula")}" target="_blank" rel="noopener">▶ Vídeos sobre este tópico no YouTube</a>
     <label class="ent"><input type="checkbox" class="chk" data-ent="${s.id}" data-i="${i}"${ent[i]?" checked":""}><span>Entendi este tópico</span></label>
   </section>`).join("");
-  return `<p class="lead" style="margin:0 0 18px">Os pontos que mais caem, explicados do zero e com exemplo resolvido. Leia em ordem, marque o que entendeu e depois faça o simulado.</p>
+  return blocoVideos(s)+`<p class="lead" style="margin:0 0 18px">Os pontos que mais caem, explicados do zero e com exemplo resolvido. Leia em ordem, marque o que entendeu e depois faça o simulado.</p>
   <div class="aula-sum"><div class="aula-sum-t"><b>Tópicos</b><span>${feitos} de ${A.length} entendidos</span></div><div class="barra"><i style="width:${A.length?Math.round(feitos/A.length*100):0}%"></i></div><nav>${sum}</nav></div>
   <div class="aulas">${tops}</div>
   <div class="prox"><a class="btn" href="#s/${s.id}/simulado">Testar no simulado</a></div>`;
@@ -1182,6 +1366,7 @@ function render(){
     html = vMateria(s,p[2]||"aprender",p[3]);
   } else if(h==="plano"){rota="plano";html=vPlano()}
   else if(h==="2027"){rota="2027";html=v2027()}
+  else if(h==="ava"){rota="ava";html=vEntregas()}
   else html=vPainel();
   $v.innerHTML = html; menu(rota);
   document.body.classList.remove("menu");
@@ -1206,6 +1391,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{const c=e.target;
   if(c.dataset.check!==undefined){const st=store.get("check")||{};st[c.dataset.check]=c.checked;store.set("check",st)}
+  if(c.dataset.ava!==undefined){const st=store.get("ava")||{};st[c.dataset.ava]=c.checked;store.set("ava",st);const y=window.scrollY;render();window.scrollTo(0,y)}
   if(c.dataset.dr!==undefined){const st=store.get("dr_"+c.dataset.dr)||{};st[c.dataset.i]=c.value;store.set("dr_"+c.dataset.dr,st)}
   if(c.dataset.ent!==undefined){const st=store.get("ent_"+c.dataset.ent)||{};st[c.dataset.i]=c.checked;store.set("ent_"+c.dataset.ent,st);const y=window.scrollY;render();window.scrollTo(0,y)}
   if(c.dataset.plano!==undefined){const st=store.get("plano")||{};st[c.dataset.plano]=c.checked;store.set("plano",st)}
