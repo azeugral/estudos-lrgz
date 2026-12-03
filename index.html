@@ -263,6 +263,17 @@ body.foco .sai-foco{display:flex}
 .ent{display:flex;gap:12px;align-items:center;margin-top:1.2em;padding-top:1em;border-top:1px solid var(--fio);cursor:pointer;color:var(--apagado);font-size:.95rem}
 .ent .chk{margin:0}
 
+.disc .enun{color:var(--forte);font-weight:600}
+.resp{display:block;width:100%;max-width:none;min-height:150px;resize:vertical;margin:.4em 0 1em;padding:12px 14px;border:1px solid var(--fio);border-radius:0;background:var(--poco);color:var(--corpo);font:400 1em/1.6 var(--ler);outline:none}
+.resp:focus{border-color:var(--fraco)}
+.resp::placeholder{color:var(--fraco)}
+.disc .ex{margin-top:0}
+.disc .ex pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82em}
+.crit{margin:1em 0 .4em;padding:12px 16px;border-left:3px solid var(--forte);background:var(--sup)}
+.crit b{display:block;font:400 .62rem/1 var(--display);letter-spacing:.26em;text-transform:uppercase;color:var(--apagado);margin-bottom:10px}
+.crit li{position:relative;padding-left:24px;margin-bottom:.4em;color:var(--corpo)}
+.crit li::before{content:'✓';position:absolute;left:2px;color:var(--forte)}
+
 /* ---------- celular ---------- */
 @media (max-width:960px){
   .app{grid-template-columns:1fr}
@@ -866,6 +877,107 @@ poo: [
 
 };
 
+// Questões discursivas no estilo da prova presencial UNIP: enunciado, resposta-modelo e o que o corretor procura.
+const DISC = {
+
+logica: [
+{q:"Considere as proposições p: \"Ana estuda\" e q: \"Ana passa na prova\". Escreva em linguagem natural a proposição p → q, a sua contrapositiva e a sua negação. Justifique por que a contrapositiva é equivalente à original.",
+ r:"p → q: \"Se Ana estuda, então Ana passa na prova.\"\nContrapositiva (~q → ~p): \"Se Ana não passa na prova, então Ana não estudou.\"\nNegação (p ∧ ~q): \"Ana estuda e não passa na prova.\"\n\nJustificativa: a condicional só é falsa quando o antecedente é V e o consequente é F. A contrapositiva também só é falsa nesse mesmo caso (~q verdadeiro e ~p falso, ou seja, q falso e p verdadeiro). Como as duas têm a mesma tabela-verdade, são equivalentes: p → q ≡ ~q → ~p.",
+ c:["Escreveu as três frases corretamente","Negação mantém o \"e\" (não é outra condicional)","Justificou pela tabela-verdade ou pelo único caso falso (V → F)"]},
+{q:"Construa a tabela-verdade de (p ∧ q) → p e classifique-a como tautologia, contradição ou contingência.",
+ r:"p | q | p∧q | (p∧q)→p\nV | V |  V  |    V\nV | F |  F  |    V\nF | V |  F  |    V\nF | F |  F  |    V\n\nA coluna final é toda V, portanto é uma TAUTOLOGIA. Isso faz sentido: se \"p e q\" é verdadeiro, então p certamente é verdadeiro (é a regra da Simplificação).",
+ c:["4 linhas (2²)","Coluna p∧q correta","Coluna final toda V","Classificou como tautologia"]},
+{q:"Analise o argumento: \"Se o sistema está online, o cliente consegue comprar. O cliente não conseguiu comprar. Logo, o sistema não está online.\" Represente-o simbolicamente, diga se é válido e qual regra de inferência foi usada.",
+ r:"p: o sistema está online · q: o cliente consegue comprar\nPremissas: p → q ; ~q\nConclusão: ~p\n\nO argumento é VÁLIDO, pela regra MODUS TOLLENS (p → q, ~q ⊢ ~p): se toda vez que o sistema está online a compra funciona, e a compra não funcionou, o sistema não pode estar online.",
+ c:["Definiu p e q","Simbolizou premissas e conclusão","Disse que é válido","Nomeou Modus tollens"]}
+],
+
+comunicacao: [
+{q:"Explique a diferença entre coesão e coerência textual e dê um exemplo de frase coesa, porém incoerente.",
+ r:"Coesão é a ligação gramatical entre as partes do texto, feita por conectivos (mas, portanto, porque), pronomes e sinônimos que retomam termos. Coerência é a lógica do sentido: as ideias não se contradizem e fazem sentido no mundo real.\n\nUm texto pode ter coesão sem coerência. Exemplo: \"Estudei a semana inteira, portanto não sei nada da matéria.\" O conectivo \"portanto\" liga as orações (coesão), mas a conclusão contradiz a causa (incoerência).",
+ c:["Definiu coesão (ligação gramatical, conectivos)","Definiu coerência (sentido lógico)","Exemplo com conectivo presente e sentido contraditório"]},
+{q:"Identifique a função da linguagem predominante em um anúncio publicitário e em um verbete de dicionário. Justifique cada uma com base no elemento da comunicação que ela destaca.",
+ r:"Anúncio publicitário: função CONATIVA (apelativa). O foco é o receptor: o texto tenta convencê-lo a comprar, usando verbos no imperativo (\"Compre\", \"Experimente\") e o pronome \"você\".\n\nVerbete de dicionário: função METALINGUÍSTICA. O foco é o código: a língua é usada para explicar a própria língua (o significado de uma palavra).",
+ c:["Anúncio = conativa, foco no receptor","Verbete = metalinguística, foco no código","Citou marcas linguísticas (imperativo, \"você\")"]},
+{q:"A frase \"O gerente avisou o estagiário de que seu contrato seria renovado\" apresenta um problema. Identifique-o e reescreva a frase de duas formas, eliminando o problema.",
+ r:"O problema é a AMBIGUIDADE causada pelo possessivo \"seu\": não se sabe se o contrato renovado é do gerente ou do estagiário.\n\nReescritas:\n1) \"O gerente avisou o estagiário de que o contrato dele (do estagiário) seria renovado.\"\n2) \"O gerente avisou o estagiário de que o próprio contrato do gerente seria renovado.\"\nOu: \"O gerente avisou: — Seu contrato será renovado.\"",
+ c:["Nomeou ambiguidade","Apontou o \"seu\" como causa","Duas reescritas, cada uma com um sentido único"]}
+],
+
+ambiental: [
+{q:"Explique a hierarquia dos 3Rs e por que reciclar é a última opção. Dê um exemplo prático de cada R no dia a dia.",
+ r:"A ordem é: 1º Reduzir, 2º Reutilizar, 3º Reciclar. Reduzir vem primeiro porque o resíduo que não é gerado não precisa de nenhum tratamento. Reutilizar aproveita o objeto sem transformá-lo. Reciclar fica por último porque exige coleta, transporte e processamento industrial, que consomem energia e água.\n\nExemplos: Reduzir — usar garrafa reutilizável em vez de comprar água engarrafada. Reutilizar — usar potes de vidro para guardar alimentos. Reciclar — separar latas e plásticos para a coleta seletiva.",
+ c:["Ordem correta","Justificou o reciclar por último (energia/processo)","Um exemplo para cada R"]},
+{q:"O efeito estufa é um fenômeno natural ou causado pelo ser humano? Explique a relação entre efeito estufa, combustíveis fósseis e aquecimento global.",
+ r:"O efeito estufa é NATURAL e essencial: gases como CO₂ e vapor d'água retêm parte do calor do Sol, mantendo a Terra numa temperatura que permite a vida.\n\nO problema é a sua INTENSIFICAÇÃO. Desde a industrialização, a queima de combustíveis fósseis (petróleo, carvão, gás) e o desmatamento aumentaram a concentração de CO₂ na atmosfera. Mais gases retêm mais calor, elevando a temperatura média do planeta: é o aquecimento global, que provoca eventos extremos, derretimento de geleiras e alteração das chuvas.",
+ c:["Disse que é natural e necessário","Explicou a intensificação pela ação humana","Ligou combustíveis fósseis → CO₂ → aquecimento"]},
+{q:"Cite duas leis brasileiras ligadas ao meio ambiente e explique o que cada uma estabelece. Relacione uma delas com a disciplina de Educação Ambiental.",
+ r:"Lei 6.938/1981 — Política Nacional do Meio Ambiente: define meio ambiente como o conjunto de condições, leis, influências e interações que permite, abriga e rege a vida, e cria instrumentos de proteção ambiental.\n\nLei 9.795/1999 — Política Nacional de Educação Ambiental: estabelece a educação ambiental como componente essencial e permanente da educação, presente em todos os níveis de ensino. É por causa dela que a disciplina de Educação Ambiental faz parte dos cursos superiores.\n\n(Também valem: Constituição de 1988, art. 225; Lei 9.605/1998 de crimes ambientais; Lei 12.305/2010 de resíduos sólidos.)",
+ c:["Número e ano corretos de duas leis","O que cada uma estabelece","Ligou a 9.795/1999 à disciplina"]}
+],
+
+libras: [
+{q:"Diferencie as três correntes da educação de surdos: Oralismo, Comunicação Total e Bilinguismo.",
+ r:"Oralismo: o surdo deve aprender a falar e a fazer leitura labial; as línguas de sinais são proibidas. Vê a surdez como patologia a ser corrigida. Foi imposto pelo Congresso de Milão (1880).\n\nComunicação Total: aceita qualquer recurso para a comunicação — fala, sinais, gestos, leitura labial, escrita — usados ao mesmo tempo. Foi importante por liberar novamente o uso dos sinais.\n\nBilinguismo: a Libras é a primeira língua (L1) da criança surda e o português, na modalidade escrita, é a segunda língua (L2). Reconhece o surdo como parte de uma comunidade linguística e cultural.",
+ c:["Oralismo = só fala, sinais proibidos","Comunicação Total = todos os recursos simultâneos","Bilinguismo = Libras L1 e português escrito L2"]},
+{q:"Explique o que foi o Congresso de Milão (1880) e qual foi o seu impacto na educação de surdos.",
+ r:"Foi um congresso internacional de educadores de surdos realizado em Milão, em 1880, que votou pela adoção do ORALISMO PURO e pela proibição das línguas de sinais nas escolas. Os professores surdos não puderam votar, e apenas os Estados Unidos se posicionaram contra.\n\nImpacto: por quase cem anos as línguas de sinais foram proibidas em grande parte do mundo; os alunos surdos eram forçados a aprender a falar, o que prejudicou sua escolarização e seu desenvolvimento linguístico. A situação só começou a mudar no século XX, com a Comunicação Total e depois o Bilinguismo.",
+ c:["Data e decisão (oralismo, proibição dos sinais)","Surdos excluídos da votação","Impacto de cerca de um século"]},
+{q:"Por que se afirma que a Libras é uma língua e não mímica? Cite pelo menos dois parâmetros da Libras.",
+ r:"A Libras é uma língua natural, com gramática própria: tem fonologia (parâmetros), morfologia, sintaxe e semântica, e permite expressar qualquer ideia, inclusive abstrata. Não é mímica porque seus sinais são convencionais e organizados por regras, não imitações livres. Também não é universal (cada país tem a sua) nem é o português sinalizado. Foi reconhecida como meio legal de comunicação pela Lei 10.436/2002.\n\nParâmetros: configuração de mão, ponto de articulação (locação), movimento, orientação da palma e expressões não manuais.",
+ c:["Língua natural com gramática própria","Não é mímica / não é universal","Pelo menos dois parâmetros corretos"]}
+],
+
+bancodedados: [
+{q:"Explique as quatro propriedades ACID de uma transação, usando como exemplo uma transferência de R$ 100 entre duas contas.",
+ r:"Atomicidade: a transferência é tudo ou nada. Se o débito da conta A acontecer e o crédito na conta B falhar, tudo é desfeito (ROLLBACK).\nConsistência: o banco sai de um estado válido e chega a outro válido; a soma dos saldos de A e B é a mesma antes e depois.\nIsolamento: outra transação que consulte os saldos durante a transferência não enxerga o estado intermediário (A já debitada e B ainda sem crédito).\nDurabilidade: depois do COMMIT, a transferência permanece gravada mesmo que o servidor caia logo em seguida (garantido pelo log).",
+ c:["As quatro propriedades nomeadas","Cada uma explicada no exemplo","Citou COMMIT/ROLLBACK ou log"]},
+{q:"Escreva os comandos SQL para: (a) criar a tabela CURSO (id inteiro, chave primária; nome com até 60 caracteres, obrigatório); (b) criar a tabela ALUNO com ra (chave primária), nome e id_curso como chave estrangeira para CURSO, apagando os alunos quando o curso for apagado. Indique a qual subconjunto do SQL esses comandos pertencem.",
+ r:"CREATE TABLE curso (\n  id   INT PRIMARY KEY,\n  nome VARCHAR(60) NOT NULL\n);\n\nCREATE TABLE aluno (\n  ra       CHAR(8) PRIMARY KEY,\n  nome     VARCHAR(80) NOT NULL,\n  id_curso INT,\n  FOREIGN KEY (id_curso) REFERENCES curso(id) ON DELETE CASCADE\n);\n\nOs dois comandos são CREATE, portanto pertencem à DDL (Data Definition Language), que define a estrutura do banco.",
+ c:["PRIMARY KEY nas duas tabelas","NOT NULL no nome do curso","FOREIGN KEY ... REFERENCES ... ON DELETE CASCADE","Identificou DDL"]},
+{q:"Diferencie procedure, function e trigger, dando um exemplo de uso de cada uma.",
+ r:"Function: bloco que recebe parâmetros e RETORNA um valor; pode ser usada dentro de um SELECT. Ex.: função calcula_idade(data_nasc) usada em SELECT nome, calcula_idade(nasc) FROM aluno.\n\nProcedure: bloco de comandos chamado explicitamente (EXEC/CALL), que pode executar várias operações e não precisa retornar valor. Ex.: procedure fechar_mes() que gera o faturamento e zera contadores.\n\nTrigger: bloco disparado AUTOMATICAMENTE pelo SGBD quando ocorre INSERT, UPDATE ou DELETE numa tabela. Ex.: trigger que grava em uma tabela de histórico toda alteração de salário.",
+ c:["Function retorna valor / usada no SELECT","Procedure chamada com EXEC/CALL","Trigger automática em INSERT/UPDATE/DELETE","Um exemplo para cada"]}
+],
+
+fundamentos: [
+{q:"Explique os quatro pilares do pensamento computacional aplicando-os a um problema do cotidiano à sua escolha.",
+ r:"Problema: planejar os estudos para 8 provas em uma semana.\n\nDecomposição: dividir o problema em partes — cada matéria, cada unidade, cada tipo de questão.\nReconhecimento de padrões: perceber o que se repete — as provas têm objetivas e discursivas; matérias de cálculo exigem exercícios, matérias teóricas exigem leitura.\nAbstração: focar no essencial — os tópicos que mais caem — e ignorar detalhes pouco cobrados.\nAlgoritmo: montar a sequência de passos — 1) ler a aula, 2) fazer o simulado, 3) revisar os erros, 4) fazer as discursivas, 5) passar para a próxima matéria.",
+ c:["Os quatro pilares nomeados","Cada pilar aplicado ao mesmo problema","Algoritmo como sequência ordenada de passos"]},
+{q:"Escreva um algoritmo em pseudocódigo que leia as notas de 5 alunos, armazenando-as em um vetor, e mostre a média da turma e quantos alunos ficaram acima da média.",
+ r:"algoritmo media_turma\nvar notas: vetor[0..4] de real\n    soma, media: real\n    i, acima: inteiro\ninicio\n  soma ← 0\n  para i de 0 até 4 faça\n     leia(notas[i])\n     soma ← soma + notas[i]\n  fimpara\n  media ← soma / 5\n  acima ← 0\n  para i de 0 até 4 faça\n     se notas[i] > media então\n        acima ← acima + 1\n     fimse\n  fimpara\n  escreva(\"Média: \", media)\n  escreva(\"Acima da média: \", acima)\nfim",
+ c:["Vetor declarado com índices 0 a 4","Laço de leitura acumulando a soma","Média calculada fora do laço","Segundo laço com condicional contando"]},
+{q:"Diferencie pilha e fila quanto à forma de inserção e remoção, dando um exemplo de aplicação de cada uma em computação.",
+ r:"Pilha (LIFO — Last In, First Out): o último elemento inserido é o primeiro a ser removido; inserção e remoção acontecem no mesmo extremo (topo). Exemplo: o \"desfazer\" (Ctrl+Z) de um editor, que desfaz primeiro a última ação; também a pilha de chamadas de funções.\n\nFila (FIFO — First In, First Out): o primeiro elemento inserido é o primeiro a ser removido; insere-se no fim e remove-se do início. Exemplo: a fila de impressão, que imprime os documentos na ordem em que foram enviados; também o atendimento de requisições em um servidor.",
+ c:["Pilha = LIFO","Fila = FIFO","Um exemplo computacional para cada"]}
+],
+
+geometria: [
+{q:"Dados os pontos A(1, 2, 0), B(3, 1, 2) e C(0, 4, 1), determine os vetores AB e AC e calcule o ângulo entre eles (pode deixar indicado o arco-cosseno).",
+ r:"AB = B − A = (3−1, 1−2, 2−0) = (2, −1, 2)\nAC = C − A = (0−1, 4−2, 1−0) = (−1, 2, 1)\n\nAB · AC = 2·(−1) + (−1)·2 + 2·1 = −2 − 2 + 2 = −2\n|AB| = √(4 + 1 + 4) = √9 = 3\n|AC| = √(1 + 4 + 1) = √6\n\ncos θ = −2 / (3√6) ≈ −0,272\nθ = arccos(−2 / (3√6)) ≈ 105,8°",
+ c:["AB e AC como fim − início","Produto escalar correto (−2)","Módulos 3 e √6","Fórmula do cos θ aplicada"]},
+{q:"Verifique se os vetores u = (2, −3, 1) e v = (4, 2, −2) são perpendiculares e se são paralelos. Justifique.",
+ r:"Perpendicularidade: u · v = 2·4 + (−3)·2 + 1·(−2) = 8 − 6 − 2 = 0.\nComo o produto escalar é zero, u e v são PERPENDICULARES.\n\nParalelismo: as razões entre as coordenadas são 4/2 = 2, 2/(−3) ≈ −0,67 e −2/1 = −2. Como não são iguais, não existe k tal que v = k·u, logo NÃO são paralelos. (Vetores não nulos perpendiculares nunca são paralelos.)",
+ c:["Calculou u · v = 0","Concluiu perpendiculares","Testou proporcionalidade e concluiu não paralelos"]},
+{q:"Calcule a área do triângulo de vértices A(0, 0, 0), B(2, 0, 0) e C(0, 3, 4).",
+ r:"AB = (2, 0, 0)   AC = (0, 3, 4)\n\n         | i  j  k |\nAB × AC = | 2  0  0 | = i(0·4 − 0·3) − j(2·4 − 0·0) + k(2·3 − 0·0)\n         | 0  3  4 |\n        = (0, −8, 6)\n\n|AB × AC| = √(0 + 64 + 36) = √100 = 10   (área do paralelogramo)\nÁrea do triângulo = 10 / 2 = 5 unidades de área",
+ c:["Vetores AB e AC","Produto vetorial (0, −8, 6)","Módulo 10","Dividiu por 2 → 5"]}
+],
+
+poo: [
+{q:"Explique a diferença entre AWT e Swing e descreva como tratar o clique em um botão Swing, escrevendo o código.",
+ r:"AWT (java.awt) usa componentes nativos do sistema operacional; por isso a aparência muda de um sistema para outro. Swing (javax.swing) desenha seus próprios componentes (JFrame, JPanel, JButton), com aparência uniforme em qualquer plataforma, e oferece mais componentes.\n\nO clique gera um ActionEvent. Para tratá-lo, registra-se um ActionListener no botão e implementa-se o método actionPerformed:\n\nJButton btn = new JButton(\"Salvar\");\nbtn.addActionListener(new ActionListener() {\n    @Override\n    public void actionPerformed(ActionEvent e) {\n        JOptionPane.showMessageDialog(null, \"Salvo!\");\n    }\n});",
+ c:["AWT nativo × Swing próprio/uniforme","ActionListener registrado com addActionListener","Método actionPerformed(ActionEvent e)"]},
+{q:"Escreva o método inserir(Aluno a) de uma classe AlunoDAO que grava um aluno (ra, nome) no MySQL usando JDBC e PreparedStatement. Explique por que usar PreparedStatement.",
+ r:"public void inserir(Aluno a) throws SQLException {\n    String sql = \"INSERT INTO aluno (ra, nome) VALUES (?, ?)\";\n    try (Connection con = DriverManager.getConnection(\n             \"jdbc:mysql://localhost:3306/escola\", \"root\", \"senha\");\n         PreparedStatement ps = con.prepareStatement(sql)) {\n        ps.setString(1, a.getRa());\n        ps.setString(2, a.getNome());\n        ps.executeUpdate();\n    }\n}\n\nPreparedStatement envia os valores separados do comando SQL, o que impede SQL injection; além disso o comando é pré-compilado e pode ser reutilizado. Usa-se executeUpdate() porque INSERT não retorna ResultSet.",
+ c:["Conexão via DriverManager com URL jdbc:mysql","SQL com ? e setString(1…) e (2…)","executeUpdate() para INSERT","Citou SQL injection"]},
+{q:"Explique o padrão MVC e indique, em uma tela de cadastro de alunos em Java, o que pertence a cada camada.",
+ r:"MVC separa a aplicação em três camadas:\nModel: dados e regras de negócio, incluindo o acesso ao banco.\nView: a interface com o usuário; só exibe e coleta dados.\nController: recebe as ações do usuário, chama o Model e atualiza a View.\n\nNo cadastro de alunos:\nView: o JFrame com os campos RA e Nome e o botão Salvar.\nController: o código acionado pelo botão (ActionListener), que lê os campos, cria o objeto Aluno e chama o DAO.\nModel: a classe Aluno e a classe AlunoDAO, que faz o INSERT via JDBC.\n\nVantagem: dá para trocar a interface (desktop → web/JSP) sem mexer nas regras e no banco.",
+ c:["Definiu as três camadas","Associou cada parte do cadastro à camada certa","Citou uma vantagem (separação/manutenção)"]}
+]
+
+};
+
 
 const HOJE_MAP = {"02/12":["libras","comunicacao"],"03/12":["logica","ambiental"],"04/12":["bancodedados","fundamentos"],"05/12":["poo","geometria"],"06/12":[]};
 const ORDEM_DIAS = ["02/12","03/12","04/12","05/12","06/12"];
@@ -951,6 +1063,22 @@ function vResumo(s){
   <div class="prox"><a class="btn" href="#s/${s.id}/simulado">Fazer o simulado</a></div>`;
 }
 
+function vDisc(s){
+  const D = DISC[s.id]||[];
+  const st = store.get("dr_"+s.id)||{};
+  return `<div class="cai" style="margin:0 0 18px"><b>Como é na prova</b><p>A prova presencial da UNIP tem objetivas e discursivas, e as discursivas valem 50% da nota. Escreva sua resposta abaixo como se fosse no papel, sem consultar. Depois abra a resposta-modelo e confira cada item do que o corretor procura.</p></div>
+  <div class="aulas">${D.map((d,i)=>`<section class="aula disc">
+    <div class="aula-cab"><span class="n">${String(i+1).padStart(2,"0")}</span><h3>Questão discursiva</h3></div>
+    <p class="enun">${esc(d.q)}</p>
+    <textarea class="resp" data-dr="${s.id}" data-i="${i}" rows="7" placeholder="Escreva sua resposta aqui. Fica salva neste navegador.">${esc(st[i]||"")}</textarea>
+    <details class="ia"><summary>Ver resposta-modelo</summary>
+      <div class="ex"><span class="ex-tag">Resposta-modelo</span><pre>${esc(d.r)}</pre></div>
+      <div class="crit"><b>O que o corretor procura</b><ul>${d.c.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>
+    </details>
+  </section>`).join("")}</div>
+  <div class="prox"><a class="btn sec" href="#s/${s.id}/aprender">Rever a aula</a></div>`;
+}
+
 function vAprender(s,foco){
   const A = AULAS[s.id]||[];
   const ent = store.get("ent_"+s.id)||{};
@@ -1018,8 +1146,8 @@ function vMaterial(s,docId){
 
 function vMateria(s,aba,docId){
   const n = (MAT[s.id]||[]).length;
-  const abas = [["aprender","Aprender",(AULAS[s.id]||[]).length],["resumo","Resumo"],["simulado","Simulado"],["material","Material",n]].map(([k,l,c])=>`<a href="#s/${s.id}/${k}"${aba===k?' aria-current="page"':""}>${l}${c?`<small>${c}</small>`:""}</a>`).join("");
-  const corpo = aba==="simulado"?vSimulado(s):aba==="material"?vMaterial(s,docId):aba==="resumo"?vResumo(s):vAprender(s,docId);
+  const abas = [["aprender","Aprender",(AULAS[s.id]||[]).length],["resumo","Resumo"],["simulado","Simulado"],["discursivas","Discursivas",(DISC[s.id]||[]).length],["material","Material",n]].map(([k,l,c])=>`<a href="#s/${s.id}/${k}"${aba===k?' aria-current="page"':""}>${l}${c?`<small>${c}</small>`:""}</a>`).join("");
+  const corpo = aba==="simulado"?vSimulado(s):aba==="material"?vMaterial(s,docId):aba==="resumo"?vResumo(s):aba==="discursivas"?vDisc(s):vAprender(s,docId);
   return `<span class="kicker">${s.tag==="DP"?"Dependência · ":""}Prova substitutiva</span><h1 class="t">${esc(s.nome)}</h1>
   <div class="meta"><span>${esc(s.unidades)}</span></div><nav class="abas">${abas}</nav>${corpo}`;
 }
@@ -1078,12 +1206,14 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{const c=e.target;
   if(c.dataset.check!==undefined){const st=store.get("check")||{};st[c.dataset.check]=c.checked;store.set("check",st)}
+  if(c.dataset.dr!==undefined){const st=store.get("dr_"+c.dataset.dr)||{};st[c.dataset.i]=c.value;store.set("dr_"+c.dataset.dr,st)}
   if(c.dataset.ent!==undefined){const st=store.get("ent_"+c.dataset.ent)||{};st[c.dataset.i]=c.checked;store.set("ent_"+c.dataset.ent,st);const y=window.scrollY;render();window.scrollTo(0,y)}
   if(c.dataset.plano!==undefined){const st=store.get("plano")||{};st[c.dataset.plano]=c.checked;store.set("plano",st)}
 });
 const $q=document.getElementById("q");
 let tmr;
 $q.addEventListener("input",()=>{clearTimeout(tmr);tmr=setTimeout(()=>{if($q.value.trim()){$v.innerHTML=vBusca($q.value);window.scrollTo(0,0)}else render()},180)});
+document.addEventListener("input",e=>{const c=e.target;if(c.dataset&&c.dataset.dr!==undefined){const st=store.get("dr_"+c.dataset.dr)||{};st[c.dataset.i]=c.value;store.set("dr_"+c.dataset.dr,st)}});
 $q.addEventListener("keydown",e=>{if(e.key==="Enter"){document.body.classList.remove("menu")}});
 document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();if(innerWidth<=960)document.body.classList.add("menu");$q.focus()}});
 document.getElementById("abrir").addEventListener("click",()=>{const on=document.body.classList.toggle("menu");document.getElementById("abrir").setAttribute("aria-expanded",on)});
